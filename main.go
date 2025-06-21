@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"ascii-art/utilities"
 	"ascii-art/loader"
 	"ascii-art/printer"
 )
@@ -18,6 +19,13 @@ func main() {
 	}
 
 	input := os.Args[1]
+
+	// check for illegal input
+	if !utilities.IsPrintableASCII(input) {
+		fmt.Println("Error: Invalid string.\nPlease enter valid ascii characters.")
+		return
+	}
+
 	input = strings.ReplaceAll(input, `\n`, "\n") // convert all lieral "/" + "n" to newline byte characters
 	if input == "" {
 		return
