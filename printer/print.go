@@ -50,10 +50,8 @@ func PrintBanner(text string, bannerMap map[rune][]string) {
 				fmt.Println()
 			}
 		}
-
-		// if i < len(lines)-1 {
-		// 	fmt.Print("\n")
-		// }
 	}
-	fmt.Println()
+	if len(lines) > 0 && lines[len(lines)-1] != "\n" {
+		fmt.Println()
+	}
 }

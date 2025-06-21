@@ -23,11 +23,6 @@ func main() {
 		return
 	}
 
-	if input == "\n" {
-		fmt.Println("")
-		return
-	}
-
 	banner := "standard"
 
 	// ascii-art-fs (accepting only two arguments)
@@ -44,8 +39,6 @@ func main() {
 		fmt.Println("Error loading banner:", err)
 		return
 	}
-
-	input = strings.ReplaceAll(input, `\n`, "\n")
 
 	// Display some text with the banner map
 	printer.PrintBanner(input, bannerMap)
