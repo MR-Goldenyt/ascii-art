@@ -74,6 +74,6 @@ func PrintBanner(text string, bannerMap map[rune][]string) {
 	}
 
 	if len(text) > 0 && text[len(text)-1] == '\n' {
-		fmt.Println() // print the trailing blank line (if any)
+		fmt.Println() // print the trailing newline (if any)
 	}
 }
