@@ -34,6 +34,9 @@ func PrintBanner(text string, bannerMap map[rune][]string) {
 	// lineBuffer accumulates characters for the current text line until a newline is hit
 	var lineBuffer strings.Builder
 
+	// containsText confirms if string contains any non-newline character
+	containsText := false
+
 	// newlineCount tracks how many consecutive newline characters we have seen
 	newlineCount := 0
 
@@ -55,25 +58,27 @@ func PrintBanner(text string, bannerMap map[rune][]string) {
 				}
 			}
 
-			// For the second (and more) consecutive newlines, print a blank line for each
-			if newlineCount > 1 {
-				fmt.Println() // print blank line only if multiple newlines in a row
-			}
 		} else {
 			// On any non-newline character:
+			containsText = true
 			// Reset newline count (since newlines broke)
 			newlineCount = 0
 			// Add character to lineBuffer for future ASCII art printing
 			lineBuffer.WriteRune(ch)
+		}
+		// For the second (and more) consecutive newlines, print a blank line for each
+		if newlineCount > 1 {
+			fmt.Println() // print blank line only if multiple newlines in a row
 		}
 	}
 
 	// After finishing iteration, if any leftover characters in lineBuffer, print them
 	if lineBuffer.Len() > 0 {
 		RenderLine(lineBuffer.String(), bannerMap)
+		containsText = true
 	}
 
-	if len(text) > 0 && text[len(text)-1] == '\n' {
-		fmt.Println() // print the trailing newline (if any)
+	if newlineCount >= 1 && containsText {
+		fmt.Println()
 	}
 }
