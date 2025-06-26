@@ -77,7 +77,7 @@ func PrintBanner(text string, bannerMap map[rune][]string) {
 		RenderLine(lineBuffer.String(), bannerMap)
 		containsText = true
 	}
-
+	// Print newline for the trailing newline left after the loop
 	if newlineCount >= 1 && containsText {
 		fmt.Println()
 	}
