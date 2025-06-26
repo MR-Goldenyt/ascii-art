@@ -5,9 +5,31 @@ import (
 	"strings"
 )
 
+// RenderLine renders a single line of text as ASCII art using the bannerMap.
+// It prints each row (slice) of all characters side by side to form a complete ASCII-art line.
+func RenderLine(line string, bannerMap map[rune][]string) {
+	const charHeight = 8 // Each character in the font is 8 lines tall
+
+	// Loop through each row of the character height (from top to bottom)
+	for row := 0; row < charHeight; row++ {
+		// Iterate over each character in the input line
+		for _, ch := range line {
+			// If the character exists in the bannerMap, print its current row
+			if charLines, ok := bannerMap[ch]; ok {
+				fmt.Print(charLines[row])
+			} else {
+				// If the character isn't in the map (e.g., unsupported symbol),
+				// print a blank space matching the width of a space character
+				fmt.Print(strings.Repeat(" ", len(bannerMap[' '][row])))
+			}
+		}
+		// Move to the next row after printing the current row of all characters
+		fmt.Println()
+	}
+}
+
 // PrintBanner prints the ASCII-art banner for the provided text using the bannerMap
 func PrintBanner(text string, bannerMap map[rune][]string) {
-	const charHeight = 8
 
 	// lineBuffer accumulates characters for the current text line until a newline is hit
 	var lineBuffer strings.Builder
@@ -15,41 +37,27 @@ func PrintBanner(text string, bannerMap map[rune][]string) {
 	// newlineCount tracks how many consecutive newline characters we have seen
 	newlineCount := 0
 
-	// Prints the newline that was leftout
-	if len(text) > 0 && text[0] == '\n' {
-		fmt.Println()
-	}
-
-	// printLine prints the ASCII art of a single line of text
-	printLine := func(line string) {
-		for row := 0; row < charHeight; row++ {
-			for _, ch := range line {
-				if charLines, ok := bannerMap[ch]; ok {
-					fmt.Print(charLines[row]) // print ASCII art for this char's row
-				} else {
-					// print spaces for unknown characters (same width as space)
-					fmt.Print(strings.Repeat(" ", len(bannerMap[' '][row])))
-				}
-			}
-			fmt.Println() // move to next ASCII art line (row)
-		}
-	}
-
 	// Iterate over each character in input string
 	for _, ch := range text {
 		if ch == '\n' {
 			// When we hit a newline:
 			// If lineBuffer has text, print its ASCII art, then reset it
 			if lineBuffer.Len() > 0 {
-				printLine(lineBuffer.String())
+				// RenderLine prints the ASCII art of a single line of text
+				RenderLine(lineBuffer.String(), bannerMap)
 				lineBuffer.Reset()
+				newlineCount = 1 // reset to 1 because we just processed one newline after a line
+			} else {
+				newlineCount++
+				// If this is the first newline and no previous line, print a blank line so '\n' alone produces output
+				if newlineCount == 1 {
+					fmt.Println()
+				}
 			}
-
-			newlineCount++ // increment count of consecutive newlines
 
 			// For the second (and more) consecutive newlines, print a blank line for each
 			if newlineCount > 1 {
-				fmt.Println()
+				fmt.Println() // print blank line only if multiple newlines in a row
 			}
 		} else {
 			// On any non-newline character:
@@ -62,11 +70,10 @@ func PrintBanner(text string, bannerMap map[rune][]string) {
 
 	// After finishing iteration, if any leftover characters in lineBuffer, print them
 	if lineBuffer.Len() > 0 {
-		printLine(lineBuffer.String())
+		RenderLine(lineBuffer.String(), bannerMap)
 	}
 
-	// Prints the newline that was leftout
-	if len(text) > 1 && text[len(text)-1] == '\n' {
-		fmt.Println()
+	if len(text) > 0 && text[len(text)-1] == '\n' {
+		fmt.Println() // print the trailing blank line (if any)
 	}
 }
