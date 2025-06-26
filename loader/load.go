@@ -37,7 +37,7 @@ func LoadBanner(path string) (map[rune][]string, error) {
 
 	// Loop through each printable ASCII character
 	for i := asciiStart; i <= asciiEnd; i++ {
-		// Calculate line indexes for this character’s 8 lines of ASCII art
+		// Calculate line indexes for this characters 8 lines of ASCII art
 		start := 1 + (i-asciiStart)*charBlock // Skip leading empty line
 		end := start + charHeight             // Take 8 lines (not including the 9th blank line)
 
